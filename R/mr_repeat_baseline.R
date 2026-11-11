@@ -20,6 +20,22 @@ main_original_repeat_rows <- function(results) {
   out
 }
 
+main_original_repeat_summary <- function(results) {
+  rows <- main_original_repeat_rows(results)
+  chunks <- lapply(split(rows, rows$model_id), function(x) {
+    data.frame(
+      model_id = x$model_id[1L], n_pairs = nrow(x),
+      n_valid_pairs = sum(is.finite(x$repeat_conditional)),
+      repeat_all_case = mean(x$repeat_all_case),
+      repeat_conditional = mean(x$repeat_conditional, na.rm = TRUE),
+      stringsAsFactors = FALSE
+    )
+  })
+  out <- do.call(rbind, chunks)
+  rownames(out) <- NULL
+  out
+}
+
 main_mr_repeat_baseline_rows <- function(results) {
   results <- add_main_reliability_metrics(results)
   transformed <- results[results$representation != "original", , drop = FALSE]

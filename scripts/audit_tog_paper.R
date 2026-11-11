@@ -46,6 +46,7 @@ strict_audit <- read.csv("data/derived/ablation/strict-output/audit.csv", string
 hint <- read.csv("data/derived/ablation/invariance-hint/primary_contrasts.csv", stringsAsFactors = FALSE)
 strict <- read.csv("data/derived/ablation/strict-output/contrasts_mr_all_case.csv", stringsAsFactors = FALSE)
 glmm <- read.csv("data/derived/main_native/failure_glmm_effects.csv", stringsAsFactors = FALSE)
+repeat_summary <- main_original_repeat_summary(read.csv("data/derived/main_native/combined_results.csv", stringsAsFactors = FALSE))
 pdf_info <- system2("pdfinfo", "paper/tog/main.pdf", stdout = TRUE)
 pdf_pages <- as.integer(sub("^Pages:\\s*", "", grep("^Pages:", pdf_info, value = TRUE, useBytes = TRUE)))
 
@@ -58,6 +59,9 @@ checks <- list(
   "GLMM legal-action value" = grepl(sprintf("%.3f", glmm$odds_ratio[glmm$term == "legal_action_count"]), text, fixed = TRUE),
   "Hint significant set" = setequal(hint$model_id[hint$p_holm < 0.05], c("qwen25-3b", "deepseek-v4-pro", "claude-sonnet-5.5")),
   "Sonnet strict MR" = abs(strict$estimate[strict$model_id == "claude-sonnet-5.5"] - 0.240833333333333) < 1e-12,
+  "Repeat denominator separation" = all(repeat_summary$n_pairs == 600L) &&
+    all(repeat_summary$repeat_all_case <= repeat_summary$repeat_conditional + 1e-12) &&
+    abs(repeat_summary$repeat_all_case[repeat_summary$model_id == "claude-sonnet-5.5"] - 0.623333333333333) < 1e-12,
   "No missing citation keys" = length(missing_citations) == 0L,
   "No missing reference labels" = length(missing_refs) == 0L,
   "No unfinished markers" = !grepl("TODO|TBD|PLACEHOLDER|FIXME", text),

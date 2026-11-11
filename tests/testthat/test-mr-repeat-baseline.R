@@ -31,6 +31,21 @@ test_that("stratified bootstrap accepts evaluation strata", {
   expect_equal(out$n_boot, 10L)
 })
 
+test_that("repeat summaries keep all-case and conditional denominators separate", {
+  results <- make_main_analysis_results()
+  second_state <- results[results$representation == "original", , drop = FALSE]
+  second_state$state_id <- "s2"
+  second_state$request_id <- paste0(second_state$request_id, "-s2")
+  second_state$parse_status[2L] <- "no_match"
+  second_state$parsed_action[2L] <- NA_character_
+  results <- rbind(results, second_state)
+  summary <- main_original_repeat_summary(results)
+  expect_equal(summary$n_pairs, 2L)
+  expect_equal(summary$n_valid_pairs, 1L)
+  expect_equal(summary$repeat_all_case, 0.5)
+  expect_equal(summary$repeat_conditional, 1)
+})
+
 test_that("bet-raise rates condition on legal opportunities", {
   results <- make_main_analysis_results()
   results$available_moves <- "Fold | Call | Raise 2"

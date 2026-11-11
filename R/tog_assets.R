@@ -220,7 +220,7 @@ tog_build_tables <- function() {
                                     tog_percent(summary$ci_lower), ", ", tog_percent(summary$ci_upper), "]"),
     `Cond. MR` = tog_percent(summary$mr_conditional), check.names = FALSE
   )
-  tog_write_table(main, "lrrrrrrr", "Main PokerBench-native results. Each model has 3,600 responses and 2,400 MR pairs. Conditional MR is pooled over valid pairs only.",
+  tog_write_table(main, "lrrrrrrr", "Main PokerBench-native results. Each model has 3,600 responses and 2,400 MR pairs. Label, parse-failure, and MR entries are percentages. Conditional MR is pooled over valid pairs only.",
                   "tab:main-results", file.path(directory, "main_results.tex"))
 
   family <- read.csv("data/derived/main_native/paired_family_contrasts.csv", stringsAsFactors = FALSE)
@@ -233,9 +233,7 @@ tog_build_tables <- function() {
   tog_write_table(family_rows, "llr", "Paired within-family differences in all-case MR, in percentage points.",
                   "tab:family", file.path(directory, "family_contrasts.tex"))
 
-  repeat_rows <- main_original_repeat_rows(results)
-  repeat_summary <- aggregate(cbind(repeat_all_case, repeat_conditional) ~ model_id,
-                              data = repeat_rows, FUN = mean, na.rm = TRUE)
+  repeat_summary <- main_original_repeat_summary(results)
   repeat_contrast <- main_mr_repeat_contrasts(results, n_boot = 10000L)
   repeat_summary <- merge(repeat_summary, repeat_contrast, by = "model_id")
   repeat_summary <- repeat_summary[match(names(tog_model_labels()), repeat_summary$model_id), ]
@@ -248,7 +246,7 @@ tog_build_tables <- function() {
                                        tog_effect(repeat_summary$ci_upper), "]"),
     check.names = FALSE
   )
-  tog_write_table(repeat_table, "llll", "Original-representation repeat agreement and the paired MR-minus-repeat difference. Each model has 600 original repeat pairs and 2,400 MR comparisons.",
+  tog_write_table(repeat_table, "llll", "Original-representation repeat agreement and the paired MR-minus-repeat difference. Agreement entries are percentages; differences are percentage points. Each model has 600 original repeat pairs and 2,400 MR comparisons.",
                   "tab:repeat-baseline", file.path(directory, "repeat_baseline.tex"))
 
   sonnet_conditions <- c("blind-native", "invariance-hint", "strict-output")
@@ -266,7 +264,7 @@ tog_build_tables <- function() {
                `Conditional MR` = tog_percent(metric$mr_conditional), check.names = FALSE)
   })
   sonnet <- do.call(rbind, sonnet_chunks)
-  tog_write_table(sonnet, "lllll", "Sonnet's pairwise failure decomposition. Valid pairs are original-transformed pairs with two valid responses. Conditional MR uses each condition's own valid subset.",
+  tog_write_table(sonnet, "lllll", "Sonnet's pairwise failure decomposition; all entries are percentages. Valid pairs are original-transformed pairs with two valid responses. Conditional MR uses each condition's own valid subset.",
                   "tab:sonnet-failure", file.path(directory, "sonnet_failure.tex"))
 
   for (condition in c("invariance-hint", "strict-output")) {
