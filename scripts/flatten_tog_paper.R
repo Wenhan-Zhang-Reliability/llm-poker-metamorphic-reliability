@@ -25,6 +25,7 @@ flatten_level <- function(lines) {
   unlist(out, use.names = FALSE)
 }
 while (any(grepl(input_pattern, lines))) lines <- flatten_level(lines)
+lines <- lines[!grepl("^\\s*\\\\cite\\{IEEEexample:BSTcontrol\\}\\s*$", lines)]
 
 bibliography_rows <- grep("^\\s*\\\\bibliography(style)?\\{", lines)
 if (length(bibliography_rows)) {
