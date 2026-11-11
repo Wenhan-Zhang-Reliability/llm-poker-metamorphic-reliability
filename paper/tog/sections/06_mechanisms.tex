@@ -1,6 +1,6 @@
 \section{Failure Mechanisms}
 \subsection{Protocol Failure and Valid Action Flips}
-I distinguish invalid or ambiguous output, valid but inconsistent actions, and high consistency accompanied by a contracted action distribution. Their importance differs by model.
+We distinguish invalid or ambiguous output, valid but inconsistent actions, and high consistency accompanied by a contracted action distribution. Their importance differs by model.
 
 Fig.~\ref{fig:failure-decomposition} decomposes transformed evaluations into consistent cases, protocol failures, and valid action flips. Sonnet has 36.38\% protocol failures and 5.88\% valid flips; 86.1\% of its MR failures involve invalid output. K2.8 has 28.54\% valid flips and only 0.13\% protocol failures, so 99.6\% of its failures occur with two valid responses. Gemma2-2B has a more balanced mixture: 9.50\% protocol failures and 9.75\% valid flips.
 

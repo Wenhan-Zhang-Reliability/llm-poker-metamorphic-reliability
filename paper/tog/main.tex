@@ -127,7 +127,7 @@ The invariance hint states that suit relabeling and uniform chip scaling are rep
 Strict output requires exactly one legal action and prohibits explanations, comparisons, and multiple actions. The 0.5\% parse-failure threshold was fixed after the primary experiment and before any intervention calls. It targets Qwen2.5-3B, Gemma2-2B, K3.1 Pro, Claude Haiku 5.5, and Claude Sonnet 5.5, yielding 18,000 decisions. This is a mechanism check on selected configurations, not a new model ranking. Baseline and intervention calls were executed in model/provider batches rather than randomized order, and all timing metadata are retained. Both interventions preserve states, transformations, repeats, parser, and generation settings and use separate request identifiers.
 
 \subsection{Statistical Analysis}
-I use 10,000 state-cluster bootstrap resamples \cite{Efron1979Bootstrap}, stratified by pre-flop, flop, turn, and river to preserve the fixed composition. Every representation, repeat, and condition from a sampled state is retained. The within-family contrasts are Flash--Pro, K2.8--K3.1, Luna--Sol, and Haiku--Sonnet. Prompt effects equal intervention minus blind native, matched by state, representation, and repeat. The primary endpoints are all-case MR for the hint and parse-failure reduction for strict output.
+We use 10,000 state-cluster bootstrap resamples \cite{Efron1979Bootstrap}, stratified by pre-flop, flop, turn, and river to preserve the fixed composition. Every representation, repeat, and condition from a sampled state is retained. The within-family contrasts are Flash--Pro, K2.8--K3.1, Luna--Sol, and Haiku--Sonnet. Prompt effects equal intervention minus blind native, matched by state, representation, and repeat. The primary endpoints are all-case MR for the hint and parse-failure reduction for strict output.
 
 For bootstrap difference $D_b$ at iteration $b$, the two-sided tail probability is
 \begin{equation}
@@ -252,7 +252,7 @@ Conditional MR & 26.8 & 3.6 & 5.8 & 0.4 & 63.5 \\
 \end{table*}
 \section{Failure Mechanisms}
 \subsection{Protocol Failure and Valid Action Flips}
-I distinguish invalid or ambiguous output, valid but inconsistent actions, and high consistency accompanied by a contracted action distribution. Their importance differs by model.
+We distinguish invalid or ambiguous output, valid but inconsistent actions, and high consistency accompanied by a contracted action distribution. Their importance differs by model.
 
 Fig.~\ref{fig:failure-decomposition} decomposes transformed evaluations into consistent cases, protocol failures, and valid action flips. Sonnet has 36.38\% protocol failures and 5.88\% valid flips; 86.1\% of its MR failures involve invalid output. K2.8 has 28.54\% valid flips and only 0.13\% protocol failures, so 99.6\% of its failures occur with two valid responses. Gemma2-2B has a more balanced mixture: 9.50\% protocol failures and 9.75\% valid flips.
 
@@ -415,7 +415,7 @@ The reproducibility files include the sampling rule, normalized actions, and amb
 
 All principal statistics are regenerated from final checkpoints with fixed bootstrap seeds and Holm adjustment. Figures and tables are generated from final CSV files, and manuscript audits compare key values with the underlying results. Hosted responses may not be reproducible after external model updates, so the saved checkpoints are the definitive experimental record. Future calls should be treated as a new measurement occasion.
 \section{Conclusion}
-I evaluated LLM poker decisions using 36,000 primary decisions and 54,000 prompt-intervention decisions. Label agreement, output validity, repeatability, and metamorphic consistency capture distinct properties. High consistency can accompany action contraction and low label agreement; low all-case consistency can primarily reflect invalid output.
+We evaluated LLM poker decisions using 36,000 primary decisions and 54,000 prompt-intervention decisions. Label agreement, output validity, repeatability, and metamorphic consistency capture distinct properties. High consistency can accompany action contraction and low label agreement; low all-case consistency can primarily reflect invalid output.
 
 Failure decomposition separates protocol failures from valid action flips, while action distributions reveal policy concentration. Explicit invariance instructions do not reliably improve consistency and significantly reduce it for three models. Strict output substantially improves Claude Sonnet 5.5 by targeting protocol failure, with no detectable conditional-MR change. State-paired inference also reveals strong model-by-state heterogeneity and substantial attenuation of some calibration effects.
 
