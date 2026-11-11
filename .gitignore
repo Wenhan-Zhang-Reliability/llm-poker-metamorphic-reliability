@@ -43,15 +43,7 @@ data/experiment/ablation/*
 data/raw/pokerbench/*_set_game_scenario_information.csv
 data/raw/pokerbench/*_set_prompt_and_label.json
 
-# Keep manuscript sources, final PDF, figures, and tables; exclude build output.
-paper/tog/*.aux
-paper/tog/*.fdb_latexmk
-paper/tog/*.fls
-paper/tog/*.log
-paper/tog/*.out
-paper/tog/*.blg
-paper/tog/preview/
-paper/tog/main_footnote.*
+paper/
 
 # Keep only reports corresponding to the archived primary and ablation results.
 reports/*
