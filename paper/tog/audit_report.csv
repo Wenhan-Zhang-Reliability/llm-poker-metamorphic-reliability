@@ -1,0 +1,20 @@
+"check","passed"
+"Main 36k complete",TRUE
+"Hint 36k complete",TRUE
+"Strict 18k complete",TRUE
+"Qwen headline values",TRUE
+"Sonnet strict values",TRUE
+"GLMM legal-action value",TRUE
+"Hint significant set",TRUE
+"Sonnet strict MR",TRUE
+"No missing citation keys",TRUE
+"No missing reference labels",TRUE
+"No unfinished markers",TRUE
+"Six figure PDFs",TRUE
+"Seven generated tables",TRUE
+"Single-file manuscript",TRUE
+"Embedded bibliography",TRUE
+"IEEE journal format",TRUE
+"No unsupported unchanged claim",TRUE
+"At most ten pages",TRUE
+"PDF exists",TRUE

@@ -1,0 +1,17 @@
+\begin{table*}[!t]
+\centering
+\small
+\caption{Calibration (60 states) and full-sample (600 states) paired effects in percentage points. Brackets show unadjusted 95\% state-cluster bootstrap CIs for full-sample MR. Asterisks denote Holm-adjusted significance at the 0.05 level within the corresponding metric and condition.}
+\label{tab:strict_effects}
+\begin{tabular}{lllll}
+\toprule
+Model & Calibration MR & Full MR & Label effect & Parse-fail. effect \\
+\midrule
+Qwen2.5-3B & -1.67 & +0.00 [-1.17, +1.25] & +2.00* & -0.69 \\
+Gemma2-2B & -0.42 & +2.00 [-0.71, +4.71] & +4.53* & +1.56 \\
+K3.1 Pro & -12.08 & -2.17 [-4.54, +0.21] & -0.58 & -0.53* \\
+Claude Haiku 5.5 & -2.50 & +0.83 [-1.25, +3.00] & -1.03 & +1.08* \\
+Claude Sonnet 5.5 & +21.67 & +24.08 [+20.88, +27.33]* & +12.81* & -19.89* \\
+\bottomrule
+\end{tabular}
+\end{table*}

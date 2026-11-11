@@ -1,0 +1,11 @@
+"model_id","representation","metric","n_pairs","n_states","baseline","treatment","estimate","bootstrap_se","ci_lower","ci_upper","p_value","n_boot","conf_level","direction","p_holm"
+"qwen25-3b","pooled","parse_failure",360,60,0.0111111111111111,0.0277777777777778,0.0166666666666667,0.0225021758799018,-0.0222222222222222,0.0666666666666667,0.588705647176412,2000,0.95,"treatment_minus_baseline",1
+"gemma2-2b","pooled","parse_failure",360,60,0.0833333333333333,0.1,0.0166666666666667,0.0165746480113628,0,0.05,0.713643178410795,2000,0.95,"treatment_minus_baseline",1
+"deepseek-flash","pooled","parse_failure",360,60,0.0166666666666667,0.0166666666666667,0,0.0165660498347379,-0.0333333333333333,0.0333333333333333,1,2000,0.95,"treatment_minus_baseline",1
+"kimi-for-coding","pooled","parse_failure",360,60,0,0,0,0,0,0,1,2000,0.95,"treatment_minus_baseline",1
+"k3.1-pro","pooled","parse_failure",360,60,0.00555555555555556,0,-0.00555555555555556,0.0038772821922995,-0.0138888888888889,0,0.262868565717141,2000,0.95,"treatment_minus_baseline",1
+"gpt-6-luna","pooled","parse_failure",360,60,0,0,0,0,0,0,1,2000,0.95,"treatment_minus_baseline",1
+"gpt-6-sol","pooled","parse_failure",360,60,0,0,0,0,0,0,1,2000,0.95,"treatment_minus_baseline",1
+"claude-haiku-5.5","pooled","parse_failure",360,60,0,0.00277777777777778,0.00277777777777778,0.00279580609532411,0,0.00833333333333333,0.719640179910045,2000,0.95,"treatment_minus_baseline",1
+"claude-sonnet-5.5","pooled","parse_failure",360,60,0.205555555555556,0.338888888888889,0.133333333333333,0.0296010483200867,0.0777777777777778,0.191666666666667,0.000999500249875062,2000,0.95,"treatment_minus_baseline",0.00999500249875062
+"deepseek-v4-pro","pooled","parse_failure",360,60,0,0,0,0,0,0,1,2000,0.95,"treatment_minus_baseline",1

@@ -1,0 +1,11 @@
+test_that("response-cluster robust covariance is finite and estimable", {
+  set.seed(1)
+  cluster <- rep(letters[1:20], each = 2)
+  x <- rnorm(40)
+  y <- rbinom(40, 1, 0.5)
+  fit <- glm(y ~ x, family = binomial())
+  vcov <- cluster_robust_vcov(fit, cluster)
+  expect_equal(dim(vcov), c(2L, 2L))
+  expect_true(all(is.finite(vcov)))
+  expect_true(all(diag(vcov) >= 0))
+})

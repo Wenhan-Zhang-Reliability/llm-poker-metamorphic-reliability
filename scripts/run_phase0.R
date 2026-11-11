@@ -1,0 +1,5 @@
+.libPaths(c(file.path(getwd(), "Rlibs"), .libPaths()))
+if (!file.exists("DESCRIPTION")) stop("Run from the project root.")
+testthat::test_dir("tests/testthat", reporter = "summary")
+targets::tar_make()
+renv::snapshot(prompt = FALSE)

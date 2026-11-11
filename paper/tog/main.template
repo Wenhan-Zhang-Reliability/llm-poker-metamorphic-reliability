@@ -1,0 +1,50 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\renewcommand{\IEEEkeywordsname}{Keywords}
+
+\title{Consistency Is Not Competence: Metamorphic Reliability of Large Language Model Poker Decisions}
+\author{
+\IEEEauthorblockN{Wenhan Zhang\textsuperscript{a} and Xiaojun Zhu\textsuperscript{b}\textsuperscript{*}\\}
+\IEEEauthorblockA{\textsuperscript{a}School of Mathematics and Physics, Jiangsu University of Technology, Changzhou, 213001, PR China\\}
+\IEEEauthorblockA{\textsuperscript{b}School of Mathematics and Physics, Xi'an Jiaotong-Liverpool University, Suzhou, 215123, PR China\\}
+\thanks{*Corresponding author.\\E-mail: \href{mailto:Xiaojun.Zhu@xjtlu.edu.cn}{Xiaojun.Zhu@xjtlu.edu.cn}.}
+}
+\markboth{IEEE Transactions on Games, Revised Draft}{Wenhan Zhang and Xiaojun Zhu: Metamorphic Reliability of LLM Poker Decisions}
+
+\begin{document}
+\cite{IEEEexample:BSTcontrol}
+\maketitle
+
+\begin{abstract}
+Large language model (LLM) game benchmarks often emphasize action accuracy while overlooking output validity and stochastic stability. We present a state-paired framework that jointly measures label agreement, repeated-call agreement, metamorphic consistency, and protocol failure. Using 600 stratified PokerBench states, we evaluate ten LLMs under original, suit-permuted, and chip-scaled representations, yielding 36,000 primary decisions and 54,000 decisions from two prompt interventions. Consistency and label agreement are clearly separated: Qwen2.5-3B attains 96.5\% all-case consistency but 27.8\% label agreement, accompanied by a strongly contracted action distribution. Claude Sonnet 5.5 shows 90.8\% conditional consistency but only 57.8\% all-case consistency because of invalid or ambiguous outputs. Explicit invariance instructions do not reliably improve consistency and significantly reduce it for three models. Strict output instructions reduce Sonnet's parse-failure rate from 24.14\% to 4.25\% and increase all-case consistency by 24.08 percentage points, with no detectable change in conditional consistency. Failure decomposition and state-cluster bootstrap reveal substantial state-by-model heterogeneity. Calibration effects are often attenuated in the full sample. Reliable evaluation of game-playing LLMs therefore requires joint reporting of validity, stability, consistency, and label agreement.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Game artificial intelligence, large language models, poker, metamorphic testing, decision reliability.
+\end{IEEEkeywords}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_framework}
+\input{sections/04_design}
+\input{sections/05_main_results}
+\input{sections/06_mechanisms}
+\input{sections/07_ablations}
+\input{sections/08_discussion}
+\input{sections/09_limitations}
+\input{sections/10_conclusion}
+
+\section*{Data and Code Availability}
+The project retains the fixed states, prompts, response checkpoints, parsing rules, and R analysis scripts. All reported statistics and paper assets can be reconstructed from these records. No API credentials are included.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

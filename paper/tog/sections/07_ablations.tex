@@ -1,0 +1,43 @@
+\section{Prompt Interventions}
+\subsection{Explicit Invariance Instructions}
+Table~\ref{tab:hint_effects} reports paired hint effects. All-case MR significantly decreases for Qwen2.5-3B ($-6.29$ points), DeepSeek V4 Pro ($-5.38$), and Claude Sonnet 5.5 ($-9.33$), all after Holm adjustment. K2.8 and K3.1 Pro have negative estimates of $-2.33$ and $-3.42$, but neither all-case effect is significant after adjustment. Gemma2-2B, Flash, both GPT models, and Haiku show no significant MR improvement.
+
+\input{tables/hint_effects.tex}
+
+Label effects also vary. Flash decreases by 3.64 points, Pro increases by 3.81, K2.8 decreases by 2.31, and Sonnet decreases by 6.36; all remain significant after within-metric Holm adjustment. Pro therefore improves in label agreement while declining in metamorphic consistency.
+
+The failure mechanisms differ. Qwen's parse failures increase by 6.36 points. Sonnet's increase by 10.03 points, from 24.14\% to 34.17\%, while its conditional MR shows no significant change ($+1.11$ points). Its hint-related loss is therefore primarily an output-validity effect. K3.1 Pro's all-case effect is not significant after adjustment, but conditional MR decreases by 4.43 points ($p_{\mathrm{Holm}}=0.011$). Explicitly describing the invariance can thus change formatting, action selection, or both, rather than reliably improving reliability.
+
+\subsection{Strict Output and Sonnet's Failure Decomposition}
+Table~\ref{tab:strict_effects} summarizes the five-model strict-output condition. Sonnet's parse failures decrease by 19.89 points, from 24.14\% to 4.25\%. All-case MR increases by 24.08 points and label agreement increases by 12.81 points; all three effects have Holm-adjusted $p=0.001$.
+
+\input{tables/strict_effects.tex}
+
+Table~\ref{tab:sonnet-failure} gives the corresponding failure decomposition. Under blind native, 63.6\% of pairs have two valid responses, with 36.4\% protocol failures and 5.9\% valid flips. Under the invariance hint, valid pairs fall to 51.6\%, with 48.4\% protocol failures and 3.2\% valid flips. Strict output raises valid pairs to 93.0\%, with 7.0\% protocol failures and 11.2\% valid flips.
+
+\input{tables/sonnet_failure.tex}
+
+Thus, strict output increases valid-pair frequency by 29.4 points, while valid flips increase by 5.3 points as more pairs become eligible to flip. Their net effect is the 24.08-point all-case improvement. Conditional MR changes by $-0.47$ points among the valid pairs observed under each condition ($p=0.723$), with no detectable change. The net improvement is therefore primarily attributable to fewer protocol failures, not to evidence that valid actions became more consistent. The label increase is reported as all-case label agreement, not as agreement restricted to valid outputs.
+
+Other models respond less uniformly. K3.1 Pro's parse failures decrease by 0.53 points ($p_{\mathrm{Holm}}=0.013$), with no significant MR or label change. Haiku's parse failures increase by 1.08 points ($p_{\mathrm{Holm}}=0.001$). Gemma's conditional MR increases by 4.34 points ($p_{\mathrm{Holm}}=0.001$), but its all-case improvement is not significant. Qwen and Gemma gain 2.00 and 4.53 points in label agreement, respectively, both significant after adjustment ($p_{\mathrm{Holm}}=0.0496$). Strict output is most useful when ambiguous output is the dominant failure mode; it is not a universal repair.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figures/fig5_prompt_effects.pdf}
+\caption{Paired effects on all-case MR and parse failure. Points and bars show percentage-point effects and state-cluster bootstrap 95\% CIs. Colored points indicate Holm-adjusted $p<0.05$ within the corresponding metric and condition.}
+\label{fig:prompt-effects}
+\end{figure*}
+
+Fig.~\ref{fig:prompt-effects} shows the contrasting intervention profiles: mostly null or negative MR effects under the hint, one large positive Sonnet effect under strict output, and parse-failure effects that vary in sign across models.
+
+\subsection{Calibration Versus the Full Sample}
+Calibration was useful for protocol and budget checks, but several effect estimates were attenuated in the full sample. K3.1 Pro's hint MR effect changes from $-17.92$ points in calibration to $-3.42$ in the full experiment; its strict-output effect changes from $-12.08$ to $-2.17$. DeepSeek Pro's hint-related label improvement changes from $+9.44$ to $+3.81$ points.
+
+Fig.~\ref{fig:calibration-full} compares calibration and full-sample MR effects. Each point represents one model--condition pair. Labels are restricted to larger effects to avoid overlap; Tables~\ref{tab:hint_effects} and~\ref{tab:strict_effects} provide both the 60-state and 600-state coordinates for every point. Because calibration states are embedded in the full sample, this is a small-sample stability diagnostic, not an independent validation set. Calibration remains appropriate for feasibility checks, but final intervention effects require the full state-paired comparison.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig6_calibration_full.pdf}
+\caption{Calibration and full-sample all-case MR effects. Each point is a model--condition pair; only larger-effect points are labeled for readability. The dashed line is the identity.}
+\label{fig:calibration-full}
+\end{figure}

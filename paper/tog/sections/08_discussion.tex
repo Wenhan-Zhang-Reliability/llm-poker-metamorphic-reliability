@@ -1,0 +1,25 @@
+\section{Discussion}
+\subsection{Interpretation of Reliability}
+Action accuracy, output validity, repeatability, and metamorphic consistency measure different properties of an LLM game agent. Qwen and Sonnet illustrate two distinct failures: Qwen's high consistency accompanies a concentrated action distribution, whereas Sonnet's low all-case score primarily reflects responses that do not define one executable action. A conventional accuracy leaderboard cannot distinguish these cases.
+
+Conditional MR complements rather than replaces all-case reliability. Sonnet has higher conditional MR than Haiku but much lower all-case MR. Reporting both identifies the effect of the parser. For deployed agents, the consequence of invalid output also depends on the fallback policy, which should be documented as part of the evaluation.
+
+Metamorphic consistency additionally needs distributional controls. A model that always selects the same action type could appear highly consistent. Action proportions, entropy, and legal-action opportunities help detect this degeneracy. They must be interpreted in the context of the sampled states, rather than treated as independent evidence of strategic error.
+
+The large state-by-model variance components show that reliability depends on the particular decision state. Benchmark designs should vary action-space size and preserve state-level pairing. Aggregate averages alone do not identify which states cause a configuration to fail.
+
+\subsection{Implications for Prompt Design and Benchmarking}
+Prompt interventions can alter both decisions and the measurement process. The invariance hint reduced all-case MR for three models and moved label agreement in both directions. In Sonnet, it increased protocol failures without a detectable conditional-MR change. Explicitly stating an invariance is therefore not a substitute for measuring it.
+
+Strict output produced a large Sonnet improvement because protocol ambiguity was its dominant failure mode. Other models showed smaller or adverse format effects. Interventions should target diagnosed mechanisms and be evaluated for side effects on all relevant metrics.
+
+The calibration comparison separates feasibility testing from inference. Small subsets can check parsing, routing, runtime, and cost, but effect estimates require full-sample confirmation. Embedded calibration calls and checkpoint resume make this staged design efficient without treating early effects as final.
+
+For game-agent benchmarks, we recommend four practices:
+\begin{enumerate}
+    \item Report output validity and the fallback rule alongside action-based scores.
+    \item Use repeated calls and exact semantic transformations, retaining state-level clustering in uncertainty estimates.
+    \item Examine action distributions and separate protocol failures from valid decision changes.
+    \item Report prompts, decoding settings, routing, and output budgets as part of the measured system.
+\end{enumerate}
+These principles extend beyond poker whenever an LLM emits structured actions in a game environment. Other games can define state isomorphisms, unit conversions, action permutations, or interface transformations and then apply the same statistical framework.

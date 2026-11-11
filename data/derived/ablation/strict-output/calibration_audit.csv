@@ -1,0 +1,6 @@
+"model_id","planned","completed","missing","parse_failures","truncated","empty","routing_mismatches","generation_mismatches","prompt_tokens","completion_tokens","reported_cost"
+"qwen25-3b",360,360,0,2,0,0,,,116200,2130,
+"gemma2-2b",360,360,0,37,0,0,,,114048,1804,
+"k3.1-pro",360,360,0,0,0,0,0,0,135146,40125,
+"claude-haiku-5.5",360,360,0,1,0,0,0,0,158992,234954,0.132042438
+"claude-sonnet-5.5",360,360,0,12,0,0,0,0,158992,23655,0.54898866

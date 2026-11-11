@@ -1,0 +1,17 @@
+.libPaths(c(file.path(getwd(), "Rlibs"), .libPaths()))
+for (file in list.files("R", pattern = "[.]R$", full.names = TRUE)) source(file)
+
+preflop <- read_pokerbench_csv("data/raw/pokerbench/preflop_1k_test_set_game_scenario_information.csv", "preflop")
+postflop <- read_pokerbench_csv("data/raw/pokerbench/postflop_10k_test_set_game_scenario_information.csv", "postflop")
+sampled <- pilot_sample_states(preflop, postflop, n_preflop = 150, n_postflop = 450,
+                               seed = 20261020)
+models <- rbind(pilot_models(), deepseek_model()[names(pilot_models())])
+formal_matrix <- build_pilot_matrix(sampled$states, models = models, repeats = 2)
+validate_pilot_matrix(formal_matrix, expected_rows = 24000)
+dir.create("data/experiment", recursive = TRUE, showWarnings = FALSE)
+saveRDS(sampled, "data/experiment/formal_sampled_states.rds")
+write_csv_return(sampled$design, "data/experiment/formal_sampling_design.csv")
+write_pilot_matrix(formal_matrix, "data/experiment/formal_matrix.csv")
+cat("sampled states:", length(sampled$states), "\n")
+cat("models:", paste(models$model_id, collapse = ", "), "\n")
+cat("requests:", nrow(formal_matrix), "\n")

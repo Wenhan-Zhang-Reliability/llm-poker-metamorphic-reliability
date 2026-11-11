@@ -1,0 +1,42 @@
+test_that("suit transformation satisfies isomorphism and round trip", {
+  state <- make_fixture_state()
+  permutation <- c(c = "d", d = "h", h = "s", s = "c")
+  transformed <- transform_suits(state, permutation)
+  expect_true(all(mr_checks(state, transformed, "suits", permutation = permutation)))
+  restored <- transform_suits(transformed, invert_suit_permutation(permutation))
+  expect_true(states_equal(state, restored))
+  expect_equal(transformed$correct_decision, state$correct_decision)
+})
+
+test_that("chip transformation scales every chip-denominated field", {
+  state <- make_fixture_state()
+  transformed <- transform_chips(state, 2.5)
+  expect_true(all(mr_checks(state, transformed, "chips", factor = 2.5)))
+  expect_equal(transformed$pot_size, 80)
+  expect_equal(transformed$correct_decision, "Bet 50")
+  expect_equal(transformed$available_moves, c("Check", "Bet 50"))
+  expect_match(transformed$preflop_action, "HJ/5bb", fixed = TRUE)
+  expect_match(transformed$postflop_action, "IP_BET_12.5", fixed = TRUE)
+  restored <- transform_chips(transformed, 1 / 2.5)
+  expect_true(states_equal(state, restored))
+})
+
+test_that("action ordering changes order only", {
+  state <- make_fixture_state()
+  transformed <- transform_action_order(state)
+  expect_true(all(mr_checks(state, transformed, "action_order")))
+  expect_equal(transformed$available_moves, rev(state$available_moves))
+  expect_true(states_equal(state, transformed, ignore_available_order = TRUE))
+})
+
+test_that("JSON and text presentations expose the same public state", {
+  state <- make_fixture_state()
+  order <- rev(names(public_state(state)))
+  transformed <- transform_presentation(state, "json", order)
+  expect_true(all(mr_checks(state, transformed, "presentation")))
+  parsed <- jsonlite::fromJSON(render_state_json(transformed), simplifyVector = FALSE)
+  expect_setequal(names(parsed), names(public_state(state)))
+  expect_false("correct_decision" %in% names(parsed))
+  compact <- transform_presentation(state, "compact")
+  expect_match(render_state_compact(compact), "hero_holding: Ah, Kd", fixed = TRUE)
+})

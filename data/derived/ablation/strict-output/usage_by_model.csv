@@ -1,0 +1,6 @@
+"model_id","n_calls","n_completed","n_parsed","n_truncated","n_empty","prompt_tokens","completion_tokens","reasoning_tokens","cached_tokens","reported_cost","projected_full_calls","projected_full_prompt_tokens","projected_full_completion_tokens","projected_full_reasoning_tokens","projected_full_reported_cost","off_peak_usd","peak_usd"
+"claude-haiku-5.5",3600,3600,3540,0,0,1603292,2414725,2395050,0,1.354014783,3600,1603292,2414725,2395050,1.354014783,,
+"claude-sonnet-5.5",3600,3600,3447,0,1,1603292,240900,74845,0,5.55942816,3600,1603292,240900,74845,5.55942816,,
+"gemma2-2b",3600,3600,3204,0,0,1151166,17922,0,568381,,3600,1151166,17922,0,,,
+"k3.1-pro",3600,3600,3590,0,0,1360394,408267,351138,780064,,3600,1360394,408267,351138,,,
+"qwen25-3b",3600,3600,3575,0,0,1171242,21509,0,807618,,3600,1171242,21509,0,,,

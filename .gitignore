@@ -1,0 +1,62 @@
+.Rhistory
+.RData
+.Ruserdata
+Rlibs/
+tools/
+models/
+logs/
+research/
+solver/
+_targets/
+responses/
+
+# Keep only final CSV results from the primary experiment and prompt ablations.
+data/derived/*
+!data/derived/main_native/
+!data/derived/ablation/
+data/derived/main_native/*
+!data/derived/main_native/*.csv
+data/derived/main_native/stage_completed*
+data/derived/main_native/progress.csv
+data/derived/main_native/deepseek_family_contrast.csv
+data/derived/ablation/*
+!data/derived/ablation/invariance-hint/
+!data/derived/ablation/strict-output/
+data/derived/ablation/invariance-hint/*
+!data/derived/ablation/invariance-hint/*.csv
+data/derived/ablation/strict-output/*
+!data/derived/ablation/strict-output/*.csv
+
+# Keep the fixed primary-experiment matrices and calibration design.
+data/experiment/*
+!data/experiment/ablation/
+!data/experiment/native_matrix.csv
+!data/experiment/main_native_hosted_matrix.csv
+!data/experiment/main_native_deepseek_pro_matrix.csv
+!data/experiment/main_native_calibration_matrix.csv
+!data/experiment/main_calibration_design.csv
+!data/experiment/main_calibration_states.rds
+data/experiment/ablation/*
+!data/experiment/ablation/*_matrix.csv
+
+# Download the upstream PokerBench files using the recorded provenance.
+data/raw/pokerbench/*_set_game_scenario_information.csv
+data/raw/pokerbench/*_set_prompt_and_label.json
+
+# Keep manuscript sources, final PDF, figures, and tables; exclude build output.
+paper/tog/*.aux
+paper/tog/*.fdb_latexmk
+paper/tog/*.fls
+paper/tog/*.log
+paper/tog/*.out
+paper/tog/*.blg
+paper/tog/preview/
+paper/tog/main_footnote.*
+
+# Keep only reports corresponding to the archived primary and ablation results.
+reports/*
+!reports/main_native_experiment_report.md
+!reports/main_mechanism_analysis.md
+!reports/main_calibration_report.md
+!reports/ablation_invariance-hint_report.md
+!reports/ablation_strict-output_report.md

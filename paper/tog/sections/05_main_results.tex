@@ -1,0 +1,39 @@
+\section{Primary Results}
+\subsection{Consistency and Label Agreement Diverge}
+Table~\ref{tab:main-results} summarizes the 36,000 primary decisions. All-case MR ranges from 57.8\% for Claude Sonnet 5.5 to 96.5\% for Qwen2.5-3B; label agreement ranges from 27.8\% for Qwen to 69.2\% for GPT-6 Sol. Qwen combines the highest MR with the lowest label agreement. DeepSeek V4 Pro attains 93.7\% MR but 50.1\% label agreement, while GPT-6 Sol combines 91.2\% MR with the highest label agreement. Fig.~\ref{fig:mr-label} shows why these rankings cannot substitute for each other: MR evaluates a relation between two actions, not whether their shared action matches the reference label.
+
+\input{tables/main_results.tex}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_mr_label.pdf}
+\caption{Primary all-case MR consistency and PokerBench label agreement. The two metrics produce different model profiles.}
+\label{fig:mr-label}
+\end{figure}
+
+Sonnet illustrates the role of output validity. Its conditional MR is 90.8\%, but all-case MR is 57.8\% and its parse-failure rate is 24.14\%. Haiku has lower conditional MR (79.8\%) but higher all-case MR (78.9\%) because its outputs are usually valid.
+
+\subsection{Within-Family Comparisons}
+Fig.~\ref{fig:family} and Table~\ref{tab:family} report paired contrasts. Flash minus Pro is $-1.00$ points, with no detectable difference after Holm adjustment. K2.8 minus K3.1 is $-7.17$ points and Luna minus Sol is $-3.50$ points, both significant after adjustment. Haiku minus Sonnet is $+21.17$ points, but this contrast is strongly influenced by Sonnet's protocol failures and should not be read as an equally large difference in valid-action consistency.
+
+\input{tables/family_contrasts.tex}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_family_contrasts.pdf}
+\caption{Within-family differences in all-case MR. Negative values favor the second model. Bars are state-cluster bootstrap 95\% CIs.}
+\label{fig:family}
+\end{figure}
+
+\subsection{Repeatability and Representation}
+Qwen's valid repeated-action flip rate is 0.28\%, compared with 27.89\% for K2.8. Sonnet repeat pairs have 34.56\% protocol failures but only 3.00\% valid flips. These results reinforce the need to separate output failure from decision variation.
+
+Table~\ref{tab:repeat-baseline} compares MR with original-representation repeat agreement. This comparison distinguishes transformation-related changes from the variability already present under an unchanged prompt. Differences are descriptive because the two metrics can have different valid-pair compositions.
+
+\input{tables/repeat_baseline.tex}
+
+Average MR is similar for suits and chips. The response-cluster robust logistic sensitivity model gives a chips-versus-suits odds ratio of 1.007, 95\% CI $[0.611,1.660]$ ($p=0.977$). This average result does not imply equal difficulty for every state.
+
+For all-case MR, state-by-model interaction accounts for 32.86\% of modeled variance, model for 9.94\%, and residual for 53.47\%; model-by-representation accounts for less than 0.01\%. For label agreement, state-by-model accounts for 48.91\%, state for 20.40\%, model for 8.21\%, and residual for 22.21\%. These are components of the fitted crossed model, with repeat variation and unmodeled interactions included in the residual.
+
+\input{tables/variance_components.tex}

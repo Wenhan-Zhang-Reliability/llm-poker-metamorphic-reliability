@@ -1,0 +1,17 @@
+"phase","evaluation_at","label_class","available","target","sampled"
+"preflop","Preflop","fold",38,4,4
+"preflop","Preflop","call",38,4,4
+"preflop","Preflop","check",37,4,4
+"preflop","Preflop","bet-or-raise",37,3,3
+"postflop","Flop","fold",38,4,4
+"postflop","Flop","call",38,4,4
+"postflop","Flop","check",38,4,4
+"postflop","Flop","bet-or-raise",38,4,4
+"postflop","Turn","fold",38,4,4
+"postflop","Turn","call",38,4,4
+"postflop","Turn","check",37,4,4
+"postflop","Turn","bet-or-raise",37,4,4
+"postflop","River","fold",37,4,4
+"postflop","River","call",37,3,3
+"postflop","River","check",37,3,3
+"postflop","River","bet-or-raise",37,3,3
