@@ -1,0 +1,6 @@
+"model_id","n_calls","n_completed","n_parsed","n_truncated","n_empty","prompt_tokens","completion_tokens","reasoning_tokens","cached_tokens","reported_cost","projected_full_calls","projected_full_prompt_tokens","projected_full_completion_tokens","projected_full_reasoning_tokens","projected_full_reported_cost","off_peak_usd","peak_usd","opendesign_go_usd","estimated_cost_usd"
+"deepseek-flash",360,360,358,0,0,105956,646,0,18429,,3600,1059560,6460,0,,0.013571937,0.027143874,,0.027143874
+"deepseek-v4-pro",360,360,360,0,0,105956,590,0,41728,,3600,1059560,5900,0,,0.044476696,0.088953392,,0.088953392
+"gpt-6-luna",360,360,360,0,0,1350344,46137,43563,1269837,,3600,13503440,461370,435630,,,,0.0065726355,0.0065726355
+"gpt-6-sol",360,360,360,0,0,106184,80509,77791,0,,3600,1061840,805090,777910,,,,0.1526187,0.1526187
+"kimi-for-coding",360,360,360,0,0,136586,121029,114747,68293,,3600,1365860,1210290,1147470,,,,,

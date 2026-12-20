@@ -22,7 +22,8 @@ validate_pilot_matrix <- function(pilot_matrix, expected_rows = NULL) {
   if (anyNA(pilot_matrix$prompt) || any(!nzchar(pilot_matrix$prompt))) {
     stop("prompt must be non-empty.", call. = FALSE)
   }
-  valid_representations <- c("original", "suits", "chips", "json")
+  valid_representations <- c("original", "suits", "chips", "json", "pooled_mr",
+                            "suits_swap", "suits_cycle3", "chips_half", "chips_ten", "action_order_rev")
   if (any(!pilot_matrix$representation %in% valid_representations)) {
     stop("Unknown representation in pilot matrix.", call. = FALSE)
   }

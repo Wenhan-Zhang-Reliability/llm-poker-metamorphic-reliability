@@ -25,9 +25,8 @@ test_that("ablation matrix preserves design and creates isolated request IDs", {
   expect_equal(nrow(prompt_ablation_mode_matrix(matrix, "calibration")), 360L)
 })
 
-test_that("strict-output panel targets the five format-failure models", {
-  expect_setequal(prompt_ablation_models("strict-output"),
-                  c("qwen25-3b", "gemma2-2b", "k3.1-pro", "claude-haiku-5.5", "claude-sonnet-5.5"))
+test_that("strict-output panel covers all ten models after the symmetric extension", {
+  expect_setequal(prompt_ablation_models("strict-output"), main_model_ids())
   expect_length(prompt_ablation_models("invariance-hint"), 10L)
 })
 

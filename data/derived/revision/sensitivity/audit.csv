@@ -1,0 +1,6 @@
+"model_id","planned","completed","missing","parse_failures","truncated","empty","routing_mismatches","generation_mismatches","prompt_tokens","completion_tokens","reported_cost"
+"qwen25-3b",1440,1440,0,2,0,0,,,431068,9124,
+"gemma2-2b",1440,1440,0,232,0,0,,,421012,9111,
+"deepseek-flash",1440,1440,0,30,0,0,0,0,389886,2828,
+"deepseek-v4-pro",1440,1440,0,0,0,0,0,0,389886,2566,
+"gpt-6-sol",1440,1440,0,0,0,0,0,0,390414,323517,

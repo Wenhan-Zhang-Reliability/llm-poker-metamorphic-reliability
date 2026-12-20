@@ -1,0 +1,6 @@
+"model_id","planned","completed","missing","parse_failures","truncated","empty","routing_mismatches","generation_mismatches","prompt_tokens","completion_tokens","reported_cost"
+"deepseek-flash",360,360,0,2,0,0,0,0,105956,646,
+"deepseek-v4-pro",360,360,0,0,0,0,0,0,105956,590,
+"kimi-for-coding",360,360,0,0,0,0,0,0,136586,121029,
+"gpt-6-luna",360,360,0,0,0,0,0,0,1350344,46137,
+"gpt-6-sol",360,360,0,0,0,0,0,0,106184,80509,

@@ -2,8 +2,7 @@ prompt_ablation_conditions <- function() c("invariance-hint", "strict-output")
 
 prompt_ablation_models <- function(condition) {
   condition <- match.arg(condition, prompt_ablation_conditions())
-  if (condition == "invariance-hint") return(main_model_ids())
-  c("qwen25-3b", "gemma2-2b", "k3.1-pro", "claude-haiku-5.5", "claude-sonnet-5.5")
+  main_model_ids()
 }
 
 prompt_ablation_instruction <- function(condition) {

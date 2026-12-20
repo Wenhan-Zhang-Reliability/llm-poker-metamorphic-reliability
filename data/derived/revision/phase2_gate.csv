@@ -1,0 +1,6 @@
+"model_id","calibration_calls","projected_full_calls","projected_cost_usd","off_peak_usd","peak_usd","cost_basis","projected_total_cost_usd","gate_pass"
+"deepseek-flash",360,3600,,0.13571937,0.27143874,"DeepSeek published rates or subscription",2.752886015,TRUE
+"deepseek-v4-pro",360,3600,,0.44476696,0.88953392,"DeepSeek published rates or subscription",2.752886015,TRUE
+"gpt-6-luna",360,3600,0.065726355,,,"OpenDesign Go published rates",2.752886015,TRUE
+"gpt-6-sol",360,3600,1.526187,,,"OpenDesign Go published rates",2.752886015,TRUE
+"kimi-for-coding",360,3600,,,,"DeepSeek published rates or subscription",2.752886015,TRUE

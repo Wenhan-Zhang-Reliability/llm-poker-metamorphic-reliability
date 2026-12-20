@@ -76,8 +76,8 @@ hosted_smoke_matrix <- function(native_matrix, model_ids = names(hosted_api_mode
   matrix
 }
 
-hosted_smoke_details <- function(checkpoint_path) {
-  records <- read_pilot_checkpoint(checkpoint_path)
+hosted_smoke_details <- function(checkpoint_path, records = NULL) {
+  if (is.null(records)) records <- read_pilot_checkpoint(checkpoint_path)
   if (!length(records)) return(data.frame())
   ids <- vapply(records, function(record) record$request_id, character(1))
   records <- records[!duplicated(ids, fromLast = TRUE)]

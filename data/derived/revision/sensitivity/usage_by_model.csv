@@ -1,0 +1,6 @@
+"model_id","n_calls","n_completed","n_parsed","n_truncated","n_empty","prompt_tokens","completion_tokens","reasoning_tokens","cached_tokens","reported_cost","projected_full_calls","projected_full_prompt_tokens","projected_full_completion_tokens","projected_full_reasoning_tokens","projected_full_reported_cost","off_peak_usd","peak_usd","opendesign_go_usd","estimated_cost_usd"
+"deepseek-flash",1440,1440,1410,0,0,389886,2828,0,65538,,1440,389886,2828,0,,0.050545614,0.101091228,,0.101091228
+"deepseek-v4-pro",1440,1440,1440,0,0,389886,2566,0,167424,,1440,389886,2566,0,,0.155588928,0.311177856,,0.311177856
+"gemma2-2b",1440,1440,1208,0,0,421012,9111,0,138599,,1440,421012,9111,0,,,,,
+"gpt-6-sol",1440,1440,1440,0,0,390414,323517,310974,0,,1440,390414,323517,310974,,,,0.6023997,0.6023997
+"qwen25-3b",1440,1440,1438,0,0,431068,9124,0,295854,,1440,431068,9124,0,,,,,

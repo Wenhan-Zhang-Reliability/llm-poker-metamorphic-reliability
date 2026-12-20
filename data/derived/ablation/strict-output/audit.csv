@@ -1,6 +1,11 @@
 "model_id","planned","completed","missing","parse_failures","truncated","empty","routing_mismatches","generation_mismatches","prompt_tokens","completion_tokens","reported_cost"
 "qwen25-3b",3600,3600,0,25,0,0,,,1171242,21509,
 "gemma2-2b",3600,3600,0,396,0,0,,,1151166,17922,
+"deepseek-flash",3600,3600,0,35,0,0,0,0,1069286,6071,
+"kimi-for-coding",3600,3600,0,0,0,0,0,0,1374794,1149833,
 "k3.1-pro",3600,3600,0,10,0,0,0,0,1360394,408267,
+"gpt-6-luna",3600,3600,0,1,0,0,0,0,13512128,486152,
+"gpt-6-sol",3600,3600,0,3,0,0,0,0,1070528,884127,
 "claude-haiku-5.5",3600,3600,0,60,0,0,0,0,1603292,2414725,1.354014783
 "claude-sonnet-5.5",3600,3600,0,153,0,1,0,0,1603292,240900,5.55942816
+"deepseek-v4-pro",3600,3600,0,0,0,0,0,0,1069286,5501,

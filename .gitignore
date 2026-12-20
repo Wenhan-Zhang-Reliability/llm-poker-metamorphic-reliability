@@ -52,3 +52,21 @@ reports/*
 !reports/main_calibration_report.md
 !reports/ablation_invariance-hint_report.md
 !reports/ablation_strict-output_report.md
+
+# Share final revision CSVs and the fixed sensitivity design, not raw checkpoints.
+!data/derived/revision/
+!data/derived/revision/**/*.csv
+data/derived/revision/**/*.jsonl
+data/derived/revision/**/*.log
+data/derived/revision/**/*.txt
+!data/experiment/sensitivity_sampling_design.csv
+!data/experiment/sensitivity_states.rds
+!data/experiment/sensitivity_matrix.csv
+
+# Never track local credentials.
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key

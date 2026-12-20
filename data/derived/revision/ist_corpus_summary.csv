@@ -1,0 +1,6 @@
+"suite","decisions","states","models","representations","repeats","min_utc","max_utc","purpose"
+"primary_blind_native",36000,600,10,3,2,"2026-10-21 11:48:11 UTC","2026-11-02 10:16:20 UTC","Construct separation and failure mechanisms"
+"invariance_hint",36000,600,10,3,2,"2026-11-03 02:53:58 UTC","2026-11-04 11:57:13 UTC","Declarative invariance intervention"
+"strict_output",36000,600,10,3,2,"2026-11-03 02:55:39 UTC","2026-12-20 19:31:27 UTC","Strict output contract intervention"
+"interface_serialization",42000,600,5,,2,"2026-10-21 01:50:54 UTC","2026-10-21 14:14:03 UTC","Compact, JSON, and native interface comparisons"
+"multi_transform_sensitivity",7200,120,5,6,2,"2026-12-20 15:18:01 UTC","2026-12-20 19:01:49 UTC","State-interleaved multi-transformation coverage"

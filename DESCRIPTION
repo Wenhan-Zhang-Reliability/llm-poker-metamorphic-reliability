@@ -2,10 +2,7 @@ Type: Project
 Package: PokerRel
 Title: Metamorphic Reliability Analysis of LLM Poker Decisions
 Version: 0.0.0.9001
-Authors@R: c(
-    person("Wenhan", "Zhang", role = "aut"),
-    person("Xiaojun", "Zhu", role = c("aut", "cre"), email = "Xiaojun.Zhu@xjtlu.edu.cn")
-)
+Authors@R: c(person("Wenhan", "Zhang", role = "aut"), person("Siyan", "Ju", role = "aut"), person("Xiaojun", "Zhu", role = c("aut", "cre"), email = "Xiaojun.Zhu@xjtlu.edu.cn"))
 Description: State-paired evaluation of large language model poker decisions,
     including semantic transformations, output parsing, reliability metrics,
     stratified cluster bootstrap, failure decomposition, and prompt ablations.

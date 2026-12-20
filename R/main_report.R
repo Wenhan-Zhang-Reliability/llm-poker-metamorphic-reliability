@@ -110,8 +110,8 @@ collect_main_details <- function(model_ids = main_model_ids()) {
   bind_main_details(chunks)
 }
 
-main_usage_with_deepseek_cost <- function(details) {
-  usage <- main_usage_summary(details)
+main_usage_with_deepseek_cost <- function(details, target_calls = 3600L) {
+  usage <- main_usage_summary(details, target_calls = target_calls)
   usage$off_peak_usd <- NA_real_
   usage$peak_usd <- NA_real_
   for (i in seq_len(nrow(usage))) {

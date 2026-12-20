@@ -1,7 +1,7 @@
 cluster_robust_vcov <- function(fit, cluster) {
   if (length(cluster) != nrow(stats::model.matrix(fit))) stop("Invalid cluster vector.", call. = FALSE)
   cluster <- droplevels(factor(cluster))
-  scores <- stats::residuals(fit, type = "working") * stats::model.matrix(fit)
+  scores <- (fit$weights * stats::residuals(fit, type = "working")) * stats::model.matrix(fit)
   estimable <- names(fit$coefficients)[!is.na(fit$coefficients)]
   scores <- scores[, estimable, drop = FALSE]
   score_sums <- rowsum(scores, cluster, reorder = FALSE)
