@@ -73,6 +73,16 @@ expect_main(public_repo)
 if (grepl("anonymous.4open.science", tex, fixed = TRUE)) {
   stop("Anonymous repository URL remains in the IST manuscript.", call. = FALSE)
 }
+for (label in c("related-positioning", "running-example", "triage-matrix")) {
+  expect_main(paste0("\\label{tab:", label, "}"))
+}
+expect_main("postflop-4495")
+expect_main("Call and fold")
+expect_main("102 newly ambiguous")
+expect_main("29 valid flips")
+expect_main("44 flips")
+expect_main("189 move from wrong to right and 137 from right to wrong")
+expect_main("Raise to 244 chips")
 
 corpus <- read.csv("data/derived/revision/ist_corpus_summary.csv", stringsAsFactors = FALSE)
 expect_close(sum(corpus$decisions), 157200, label = "corpus total")
@@ -200,6 +210,33 @@ flash_suits <- transformation_contrasts[transformation_contrasts$model_id == "de
 expect_close(flash_suits$estimate, -0.0541666666666667, label = "Flash suit contrast")
 expect_main("Holm $p=0.0220$")
 
+sens_results <- read.csv("data/derived/revision/sensitivity/results.csv", stringsAsFactors = FALSE)
+gemma_action <- sens_results[sens_results$model_id == "gemma2-2b" &
+  sens_results$representation == "action_order_rev", ]
+gemma_original <- sens_results[sens_results$model_id == "gemma2-2b" &
+  sens_results$representation == "original", ]
+expect_close(sum(gemma_action$parse_status == "ambiguous"), 102, label = "Gemma new ambiguous")
+expect_close(sum(gemma_original$parse_status == "ambiguous"), 28, label = "Gemma original ambiguous")
+for (model in c("qwen25-3b", "deepseek-v4-pro")) {
+  flips <- sens_results$model_id == model & sens_results$representation == "action_order_rev" &
+    !is.na(sens_results$mr_consistent) & sens_results$mr_consistent == 0
+  expect_close(sum(flips), if (model == "qwen25-3b") 29 else 44,
+               label = paste(model, "action-order flips"))
+}
+formal <- read.csv("data/derived/formal/combined_results.csv", stringsAsFactors = FALSE)
+original_json <- formal[formal$model_id == "deepseek-flash" & formal$representation == "original", ]
+json <- formal[formal$model_id == "deepseek-flash" & formal$representation == "json", ]
+keys <- c("state_id", "repeat_index")
+paired <- merge(original_json[c(keys, "parsed_action", "label_agreement")],
+                json[c(keys, "parsed_action", "label_agreement")], by = keys,
+                suffixes = c("_original", "_json"))
+expect_close(sum(!paired$label_agreement_original & paired$label_agreement_json), 189,
+             label = "JSON wrong to right")
+expect_close(sum(paired$label_agreement_original & !paired$label_agreement_json), 137,
+             label = "JSON right to wrong")
+same_action <- mapply(actions_equal, paired$parsed_action_original, paired$parsed_action_json)
+expect_close(sum(!same_action), 376, label = "JSON changed actions")
+
 for (stale in c("0.810", "3.622", "90,000")) {
   if (grepl(stale, tex, fixed = TRUE)) stop("Stale numeric value found: ", stale, call. = FALSE)
 }
@@ -220,7 +257,7 @@ citation_keys <- unique(unlist(lapply(citations, function(x) {
 })))
 bib_keys <- regmatches(tex, gregexpr("\\\\bibitem\\{[^}]+\\}", tex, perl = TRUE))[[1L]]
 bib_keys <- gsub("\\\\bibitem\\{|\\}", "", bib_keys, perl = TRUE)
-if (!setequal(citation_keys, bib_keys) || length(bib_keys) != 31L) {
+if (!setequal(citation_keys, bib_keys) || length(bib_keys) != 38L) {
   stop("Citation/bibliography mismatch or unexpected reference count.", call. = FALSE)
 }
 
